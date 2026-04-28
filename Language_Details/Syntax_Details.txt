@@ -1,0 +1,401 @@
+Below is the complete **TinyBasic Language Specification** for the compiler you are building — clear, simple, and formatted like an official language manual.
+
+You can copy/paste this into your project documentation.
+
+---
+
+# ?? **TinyBasic Language Specification**
+
+A simple interpreted programming language supporting:
+
+* Variables
+* Arithmetic
+* Conditions
+* While loops
+* If / then / else
+* Input / Output
+* Strings
+* Basic operators
+
+This spec describes all valid syntax, rules, keywords, and examples.
+
+---
+
+# 1. **Lexical Structure (Tokens)**
+
+### 1.1 **Identifiers**
+
+```
+[A–Z | a–z | _] [A–Z | a–z | 0–9 | _]*
+```
+
+Examples:
+
+```
+x
+value
+counter1
+_name
+```
+
+Identifiers are **case-insensitive** for keywords but **case-sensitive** for variable names.
+
+---
+
+### 1.2 **Numbers**
+
+Two types:
+
+* Integer: `5`, `92`, `0`
+* Float: `3.14`, `10.0`
+
+---
+
+### 1.3 **Strings**
+
+Double-quoted:
+
+```
+"Hello"
+"Value is: "
+```
+
+Escape sequences supported:
+
+```
+\n   newline
+\t   tab
+\"   quote
+```
+
+---
+
+### 1.4 **Keywords**
+
+```
+LET
+IF
+THEN
+ELSE
+END
+WHILE
+DO
+ENDWHILE
+PRINT
+INPUT
+```
+
+---
+
+### 1.5 **Operators**
+
+Arithmetic:
+
+```
++   -   *   /
+```
+
+Comparisons:
+
+```
+==   !=   <   >   <=   >=
+```
+
+Assignment:
+
+```
+=
+```
+
+---
+
+# 2. **Program Structure**
+
+A TinyBasic program is a sequence of **statements**.
+
+Example:
+
+```
+LET x = 5
+PRINT x
+```
+
+---
+
+# 3. **Statements**
+
+## 3.1 **LET (Assignment)**
+
+Assign an expression to a variable:
+
+```
+LET x = 10
+```
+
+`LET` is optional:
+
+```
+x = 10
+```
+
+Right side can be any expression:
+
+```
+count = count + 1
+name = "John"
+```
+
+---
+
+## 3.2 **PRINT**
+
+Prints numbers, variables, or strings:
+
+```
+PRINT "Hello"
+PRINT x
+PRINT x + 5
+```
+
+Each PRINT prints a newline after it.
+
+---
+
+## 3.3 **INPUT**
+
+Reads user input and stores it in a variable:
+
+```
+INPUT x
+```
+
+The value is stored as a **string** unless converted in code.
+
+Example:
+
+```
+INPUT name
+PRINT "Hello "
+PRINT name
+```
+
+---
+
+## 3.4 **IF / THEN / ELSE / END**
+
+Conditional branching:
+
+```
+IF <condition> THEN
+    <statements>
+END
+```
+
+With `ELSE`:
+
+```
+IF x > 10 THEN
+    PRINT "Large"
+ELSE
+    PRINT "Small"
+END
+```
+
+Nested IF is allowed:
+
+```
+IF x > 10 THEN
+    IF y < 5 THEN
+        PRINT "OK"
+    END
+END
+```
+
+---
+
+## 3.5 **WHILE / DO / ENDWHILE**
+
+Loops:
+
+```
+WHILE x < 5 DO
+    PRINT x
+    x = x + 1
+ENDWHILE
+```
+
+Equivalent alternative ending keyword:
+
+```
+WHILE x < 5 DO
+    ...
+END
+```
+
+---
+
+# 4. **Expressions**
+
+Expressions can include:
+
+### 4.1 **Numbers**
+
+```
+10
+3.5
+```
+
+### 4.2 **Strings**
+
+```
+"Hello"
+```
+
+### 4.3 **Variables**
+
+```
+x
+name
+```
+
+### 4.4 **Arithmetic**
+
+```
+3 + 2
+x * 10
+(x + 5) * 2
+```
+
+### 4.5 **Comparison**
+
+```
+x > 5
+x == y
+```
+
+Comparisons return **True/False** (Python boolean in interpreter).
+
+---
+
+# 5. **Operator Precedence**
+
+From lowest ? highest:
+
+1. `== != < > <= >=`
+2. `+ -`
+3. `* /`
+4. Parentheses force evaluation order.
+
+Examples:
+
+```
+3 + 4 * 2   ?  11
+(3 + 4) * 2 ?  14
+x > 5 AND y < 10  (not supported yet)
+```
+
+---
+
+# 6. **Examples**
+
+## 6.1 Simple Math
+
+```
+LET x = 5
+LET y = x * 2
+PRINT y
+```
+
+---
+
+## 6.2 Counting Loop
+
+```
+x = 1
+WHILE x <= 10 DO
+    PRINT x
+    x = x + 1
+ENDWHILE
+```
+
+---
+
+## 6.3 String I/O
+
+```
+INPUT name
+PRINT "Hello "
+PRINT name
+```
+
+---
+
+## 6.4 If-Else
+
+```
+INPUT age
+IF age >= 18 THEN
+    PRINT "Adult"
+ELSE
+    PRINT "Minor"
+END
+```
+
+---
+
+## 6.5 Full Program: Sum of Numbers
+
+```
+PRINT "Enter n: "
+INPUT n
+
+sum = 0
+i = 1
+
+WHILE i <= n DO
+    sum = sum + i
+    i = i + 1
+ENDWHILE
+
+PRINT "The sum is: "
+PRINT sum
+```
+
+---
+
+# 7. **Error Handling (Parser + Interpreter)**
+
+Typical errors:
+
+* Unexpected token
+* Missing END or ENDWHILE
+* Assignment missing `=`
+* Invalid operator
+* Using variable before assignment
+
+The GUI will show errors with line numbers.
+
+---
+
+# 8. **Language Limitations (by design)**
+
+* No functions
+* No arrays
+* No AND / OR / NOT
+* No for-loop
+* Variables are dynamically typed
+* Only double-quoted strings
+
+These can be added later if you want.
+
+---
+
+# ?? Want a formatted PDF version of this specification?
+
+I can generate:
+
+* **PDF**
+* **README.md**
+* **Website-style HTML documentation**
+
+Tell me which format you want!
